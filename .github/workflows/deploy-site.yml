@@ -23,16 +23,12 @@ jobs:
       - name: Build site
         run: bun run build
 
-      - name: Azure login
-        uses: azure/login@v2
+      - name: Deploy to Azure Static Web Apps
+        uses: Azure/static-web-apps-deploy@v1
         with:
-          creds: '{"clientId":"${{ secrets.AZURE_CLIENT_ID }}","clientSecret":"${{ secrets.AZURE_CLIENT_SECRET }}","subscriptionId":"${{ secrets.AZURE_SUBSCRIPTION_ID }}","tenantId":"${{ secrets.AZURE_TENANT_ID }}"}'
-
-      - name: Upload website
-        run: |
-          az storage blob upload-batch \
-            --account-name fareedportfolio1234597 \
-            --destination '$web' \
-            --source .output/public \
-            --auth-mode login \
-            --overwrite
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN_DELIGHTFUL_RIVER_08FDCC30F }}
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          action: upload
+          skip_app_build: true
+          app_location: /
+          app_artifact_location: .output/public
