@@ -18,15 +18,15 @@ export function Contact() {
     }
     setSending(true);
     try {
+      const formData = new FormData();
+      formData.append("access_key", "9483ddaa-541e-4d09-a722-1e678637946f");
+      formData.append("name", name);
+      formData.append("email", email);
+      formData.append("message", message);
+
       const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          access_key: "9483ddaa-541e-4d09-a722-1e678637946f",
-          name,
-          email,
-          message,
-        }),
+        body: formData,
       });
       const data = await res.json();
       if (data.success) {
