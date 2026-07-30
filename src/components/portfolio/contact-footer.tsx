@@ -17,10 +17,29 @@ export function Contact() {
       return;
     }
     setSending(true);
-    await new Promise((r) => setTimeout(r, 900));
-    setSending(false);
-    toast.success("Message queued. I'll reply within 1–2 days.");
-    setName(""); setEmail(""); setMessage("");
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: "9483ddaa-541e-4d09-a722-1e678637946f",
+          name,
+          email,
+          message,
+        }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        toast.success("Message sent. I'll reply within 1–2 days.");
+        setName(""); setEmail(""); setMessage("");
+      } else {
+        toast.error(data.message ?? "Something went wrong. Please try again.");
+      }
+    } catch {
+      toast.error("Network error. Please check your connection and try again.");
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
