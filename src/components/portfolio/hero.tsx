@@ -198,7 +198,7 @@ function UpdateCard({
         "text-left",
         "group relative flex flex-col overflow-hidden rounded-[28px] p-6 transition-transform duration-300 hover:-translate-y-0.5",
         featured
-          ? "scroll-mt-24 bg-[#111113] text-white lg:col-span-7"
+          ? "scroll-mt-24 self-start bg-[#111113] text-white lg:col-span-7"
           : "bg-white/80 border border-black/10",
       )}
     >

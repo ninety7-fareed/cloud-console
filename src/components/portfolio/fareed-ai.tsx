@@ -106,7 +106,7 @@ function MessageBubble({ message }: { message: Message }) {
 }
 
 export function FareedAi() {
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -121,6 +121,10 @@ export function FareedAi() {
   const [viewportBox, setViewportBox] = useState<ViewportBox | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (!isMobileViewport()) setOpen(true);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -381,6 +385,19 @@ export function FareedAi() {
           "right-[max(1.25rem,env(safe-area-inset-right))] bottom-[max(1.25rem,env(safe-area-inset-bottom))]",
         )}
       >
+        {!open && (
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            className="relative mb-1 max-w-44 rounded-2xl border border-black/10 bg-white px-3.5 py-2.5 text-left text-sm leading-snug text-foreground shadow-lg animate-in fade-in slide-in-from-bottom-2 duration-300 sm:hidden"
+          >
+            Ask me a question
+            <span
+              aria-hidden
+              className="absolute -right-1.5 bottom-3 size-3 rotate-45 border-r border-t border-black/10 bg-white"
+            />
+          </button>
+        )}
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
