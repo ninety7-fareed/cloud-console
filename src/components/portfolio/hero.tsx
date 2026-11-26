@@ -1,90 +1,270 @@
 import { useState } from "react";
-import { Download, Mail, FolderGit2, ArrowRight } from "lucide-react";
+import { ArrowUpRight, ExternalLink, Github } from "lucide-react";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { RESUME_URL } from "@/lib/resume";
-import { TerminalChrome, TypeSequence } from "./terminal";
+import { cn } from "@/lib/utils";
+
+type LinkKind = "site" | "github" | "credential";
+
+type UpdateLink = {
+  href: string;
+  label: string;
+  kind: LinkKind;
+};
+
+type Update = {
+  date: string;
+  kind: "Project" | "Cert" | "Ship";
+  title: string;
+  excerpt: string;
+  details: string;
+  highlights: string[];
+  tags: string[];
+  image?: string;
+  imageAlt?: string;
+  showOnCard?: boolean;
+  links?: UpdateLink[];
+};
+
+const updates: Update[] = [
+  {
+    date: "2024 to present",
+    kind: "Ship",
+    title: "Agentic AI for AD operations",
+    excerpt:
+      "An Azure AI Foundry workflow that runs Active Directory tasks from natural language, with human approval and audit logs. Account-access restoration is more than 80% faster.",
+    details:
+      "ADPilot is an agent for Active Directory. Web chat and Slack reach a Python agent on a Windows service. The agent authenticates with Entra ID, calls an Azure AI Foundry model, and runs PowerShell tools against a scoped test OU. Unlocks wait for a person to approve them. Each run is audited, and the result is checked.",
+    highlights: [
+      "Search users, check status, and unlock accounts from plain language",
+      "Human approval required before an unlock",
+      "Scoped PowerShell access to Active Directory",
+      "Audit logging and result verification",
+      "Account-access restoration is more than 80% faster",
+    ],
+    tags: ["Azure AI Foundry", "Python", "PowerShell"],
+    showOnCard: true,
+    image: "/adpilot.jpg",
+    imageAlt:
+      "ADPilot. Agentic AI for Active Directory. Web chat and Slack reach a Python agent, which uses Entra ID and Azure AI Foundry, requires human approval before unlocks, and runs PowerShell against Active Directory.",
+  },
+  {
+    date: "2026",
+    kind: "Project",
+    title: "fareed.cloud, portfolio and AI twin",
+    excerpt:
+      "Cloud portfolio on Azure with Terraform and GitHub Actions, plus a serverless assistant on Amazon Bedrock, Lambda, and API Gateway.",
+    details:
+      "This site, provisioned with Terraform and released through GitHub Actions, plus a serverless assistant on Amazon Bedrock, Python, Lambda, and API Gateway. The assistant handles 100+ requests a day with guardrails, rate limits, and CloudWatch.",
+    highlights: [
+      "Repeatable infrastructure and automated CI/CD releases",
+      "Azure Static Web Apps serves the site. Chat goes through API Gateway to Lambda.",
+      "Bedrock writes the reply from knowledge in S3, with a prompt injection filter",
+      "DynamoDB limits chat to 10 requests per 60 seconds",
+    ],
+    tags: ["Azure", "Terraform", "Bedrock"],
+    showOnCard: true,
+    image: "/fareed-cloud.jpg",
+    imageAlt:
+      "fareed.cloud architecture. The browser loads the portfolio from Azure Static Web Apps. Chat is a POST to API Gateway, then a Python Lambda that calls Amazon Bedrock, reads the knowledge store in S3, and checks a DynamoDB rate limit of 10 requests per 60 seconds.",
+    links: [
+      { href: "https://fareed.cloud", label: "Website", kind: "site" },
+      { href: "https://github.com/ninety7-fareed/cloud-console", label: "GitHub", kind: "github" },
+    ],
+  },
+  {
+    date: "Exp. May 2029",
+    kind: "Cert",
+    title: "AWS Solutions Architect Associate",
+    excerpt: "SAA-C03. Architecture, security, and cost on AWS.",
+    details:
+      "AWS Certified Solutions Architect Associate. The credential covers architecture, security, and cost on AWS. Issued May 5, 2026. Expires May 5, 2029.",
+    highlights: ["SAA-C03", "Validate at aws.amazon.com/verification"],
+    tags: ["AWS", "SAA-C03"],
+    showOnCard: true,
+    image: "/saa-c03.jpg",
+    imageAlt: "AWS Certified Solutions Architect Associate certificate, issued May 5, 2026, expires May 5, 2029.",
+    links: [
+      {
+        href: "https://www.credly.com/badges/040e3d60-2534-47ff-8905-86c130b69775/public_url",
+        label: "Credential",
+        kind: "credential",
+      },
+    ],
+  },
+  {
+    date: "2024 to present",
+    kind: "Ship",
+    title: "FortiGate VPN moved to Entra ID",
+    excerpt:
+      "Migrated SSL VPN authentication to Entra ID SAML SSO, with centralized MFA.",
+    details:
+      "Moved FortiGate SSL VPN off local accounts and onto Microsoft Entra ID. Users sign in with SAML single sign-on, and MFA is enforced in one place.",
+    highlights: [
+      "SAML single sign-on through Entra ID",
+      "Centralized MFA for VPN access",
+    ],
+    tags: ["Entra ID", "SAML", "FortiGate"],
+    showOnCard: true,
+    image: "/fortigate-vpn.jpg",
+    imageAlt:
+      "FortiGate SSL VPN architecture. A remote user signs in through Microsoft Entra ID, the FortiGate 40F accepts the SAML response, and VPN traffic reaches the home lab switch and VLANs.",
+  },
+];
+
+const [featured, ...rest] = updates;
 
 export function Hero() {
-  const [showCTAs, setShowCTAs] = useState(false);
-
-  const lines = [
-    { text: "whoami", prompt: true, delay: 280 },
-    { text: "Mohammed-Fareed Ekisola", className: "text-foreground font-semibold", delay: 80 },
-    { text: "Cloud Engineer · Systems Analyst · Azure Administrator", className: "text-muted-foreground", delay: 380 },
-    { text: "", delay: 80 },
-    { text: "cat skills.txt", prompt: true, delay: 250 },
-    { text: "Azure · AWS · Terraform · Windows Server · Microsoft 365 · Cybersecurity", className: "text-[color:var(--color-neon-cyan)]", delay: 60 },
-    { text: "Networking · AI · PowerShell · Python · Linux", className: "text-[color:var(--color-neon-cyan)]", delay: 350 },
-    { text: "", delay: 60 },
-    { text: "./show_projects.sh", prompt: true, delay: 250 },
-    { text: "› Loading projects...", className: "text-muted-foreground", delay: 700 },
-    { text: "› Ready. 6 projects indexed.", className: "text-[color:var(--color-neon-green)]", delay: 200 },
-  ];
+  const [open, setOpen] = useState<Update | null>(null);
 
   return (
-    <section id="home" className="relative min-h-screen flex items-center pt-24 pb-16 px-5 md:px-8">
-      <div className="mx-auto max-w-5xl w-full">
-        <div className="mb-6 flex items-center justify-center gap-2 font-mono text-xs">
-          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[color:var(--color-border)] bg-[oklch(0.16_0.025_250/0.6)]">
-            <span className="relative flex size-2">
-              <span className="absolute inline-flex size-full rounded-full bg-[color:var(--color-neon-green)] opacity-60 animate-ping" />
-              <span className="relative inline-flex size-2 rounded-full bg-[color:var(--color-neon-green)]" />
-            </span>
-            <span className="text-muted-foreground">system status:</span>
-            <span className="text-[color:var(--color-neon-green)]">online</span>
-          </span>
-        </div>
+    <section id="home" className="pt-28 md:pt-32 pb-8 px-5 md:px-8">
+      <div className="mx-auto max-w-6xl">
+        <p className="text-[12px] font-medium uppercase tracking-[0.2em] text-muted-foreground">
+          Digital Engineering
+        </p>
+        <h1 className="mt-4 max-w-5xl text-[3.1rem] sm:text-7xl md:text-[5.5rem] leading-[0.92] text-foreground">
+          Mohammed-Fareed Ekisola
+        </h1>
 
-        <TerminalChrome title="fareed@cloud: ~ — zsh">
-          <TypeSequence lines={lines} onDone={() => setShowCTAs(true)} />
-        </TerminalChrome>
-
-        <div
-          className={`mt-8 flex flex-wrap items-center justify-center gap-3 transition-all duration-700 ${
-            showCTAs ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3 pointer-events-none"
-          }`}
-        >
-          <a
-            href="#projects"
-            className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-md font-mono text-sm bg-[color:var(--color-neon-green)] text-[color:var(--color-primary-foreground)] shadow-glow-green hover:translate-y-[-1px] transition-transform"
-          >
-            <FolderGit2 className="size-4" />
-            <span>View Projects</span>
-            <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
-          </a>
-          <a
-            href={RESUME_URL}
-            download
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md font-mono text-sm border border-[color:var(--color-neon-cyan)]/40 text-[color:var(--color-neon-cyan)] hover:bg-[color:var(--color-neon-cyan)]/10 transition-colors"
-          >
-            <Download className="size-4" />
-            Download Resume
-          </a>
-          <a
-            href="#contact"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md font-mono text-sm border border-[color:var(--color-border)] text-foreground hover:bg-white/5 transition-colors"
-          >
-            <Mail className="size-4" />
-            Contact Me
-          </a>
-        </div>
-
-        <div className="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl mx-auto font-mono text-xs">
-          {[
-            { k: "uptime", v: "4+ yrs" },
-            { k: "region", v: "us-south" },
-            { k: "stack", v: "azure · terraform" },
-            { k: "status", v: "available" },
-          ].map((s) => (
-            <div
-              key={s.k}
-              className="rounded-md border border-[color:var(--color-border)] bg-[oklch(0.16_0.025_250/0.5)] px-3 py-2"
+        <div className="mt-8 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <p className="max-w-md text-lg leading-relaxed text-muted-foreground">
+            Cloud platforms, AI applications, and automation across Azure and AWS. Python, PowerShell, and infrastructure as code.
+          </p>
+          <div className="flex flex-wrap items-center gap-2">
+            <a
+              href="#projects"
+              className="inline-flex items-center rounded-full bg-foreground px-5 py-2.5 text-sm text-background hover:bg-foreground/85 transition-colors"
             >
-              <div className="text-muted-foreground">{s.k}</div>
-              <div className="text-[color:var(--color-neon-green)] truncate">{s.v}</div>
-            </div>
-          ))}
+              View projects
+            </a>
+            <a
+              href={RESUME_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center rounded-full border border-black/10 bg-white/70 px-5 py-2.5 text-sm text-foreground hover:bg-white transition-colors"
+            >
+              Resume
+            </a>
+            <a
+              href="#contact"
+              className="inline-flex items-center px-3 py-2.5 text-sm text-foreground hover:underline underline-offset-4"
+            >
+              Contact
+            </a>
+          </div>
+        </div>
+
+        <p className="mt-6 text-sm text-muted-foreground">Houston · 4+ years · Azure, AWS, and Python</p>
+
+        <div className="mt-14 grid gap-3 lg:grid-cols-12">
+          <UpdateCard update={featured} featured onOpen={() => setOpen(featured)} />
+          <div className="grid gap-3 content-start lg:col-span-5">
+            {rest.map((update) => (
+              <UpdateCard key={update.title} update={update} onOpen={() => setOpen(update)} />
+            ))}
+          </div>
         </div>
       </div>
+
+      <Dialog open={!!open} onOpenChange={(v) => !v && setOpen(null)}>
+        <DialogContent className="max-h-[85vh] max-w-2xl overflow-hidden rounded-3xl border-0 bg-white p-0 shadow-2xl sm:rounded-3xl [clip-path:inset(0_round_1.5rem)]">
+          {open && (
+            <div className="max-h-[85vh] overflow-y-auto p-8">
+              <UpdateDetails update={open} />
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
     </section>
+  );
+}
+
+function UpdateCard({
+  update,
+  featured = false,
+  onOpen,
+}: {
+  update: Update;
+  featured?: boolean;
+  onOpen: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onOpen}
+      id={featured ? "adpilot" : undefined}
+      className={cn(
+        "text-left",
+        "group relative flex flex-col overflow-hidden rounded-[28px] p-6 transition-transform duration-300 hover:-translate-y-0.5",
+        featured
+          ? "scroll-mt-24 bg-[#111113] text-white lg:col-span-7"
+          : "bg-white/80 border border-black/10",
+      )}
+    >
+      {featured && (
+        <div className="pointer-events-none absolute -right-20 -top-24 size-72 rounded-full bg-white/10 blur-3xl" />
+      )}
+      <div className="relative flex items-center justify-between text-[12px] uppercase tracking-[0.16em]">
+        <span className={featured ? "text-white/60" : "text-muted-foreground"}>
+          {update.date} · {update.kind}
+        </span>
+        <ArrowUpRight className={cn("size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5", featured ? "text-white" : "text-foreground")} />
+      </div>
+      <div className={cn("relative", featured ? "mt-8" : "mt-6")}>
+        <h3 className={cn("leading-tight", featured ? "text-3xl md:text-4xl" : "text-xl")}>{update.title}</h3>
+        <p className={cn("mt-3 leading-relaxed", featured ? "max-w-md text-white/70" : "text-sm text-muted-foreground")}>
+          {update.excerpt}
+        </p>
+        <p className={cn("mt-4 text-sm", featured ? "text-white/50" : "text-muted-foreground")}>
+          {update.tags.join(" · ")}
+        </p>
+        {update.showOnCard && update.image ? (
+          <img src={update.image} alt={update.imageAlt ?? ""} className="mt-6 h-auto w-full rounded-2xl" />
+        ) : null}
+      </div>
+    </button>
+  );
+}
+
+function UpdateDetails({ update }: { update: Update }) {
+  return (
+    <div className="space-y-5">
+      {update.image ? (
+        <img src={update.image} alt={update.imageAlt ?? ""} className="h-auto w-full rounded-2xl" />
+      ) : null}
+      <DialogHeader className="space-y-2 text-left">
+        <DialogTitle className="text-3xl font-medium">{update.title}</DialogTitle>
+        <DialogDescription className="text-base text-muted-foreground">
+          {update.date} · {update.kind}
+        </DialogDescription>
+      </DialogHeader>
+      <p className="text-[17px] leading-relaxed text-foreground/90">{update.details}</p>
+      <ul className="space-y-2 text-[15px] text-muted-foreground">
+        {update.highlights.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+      <p className="text-sm text-muted-foreground">{update.tags.join(" · ")}</p>
+      {update.links && update.links.length > 0 ? (
+        <div className="flex flex-wrap gap-2 pt-1">
+          {update.links.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              target="_blank"
+              rel="noreferrer"
+              className={cn(
+                "inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm",
+                link.kind === "github" ? "bg-muted text-foreground" : "bg-foreground text-background",
+              )}
+            >
+              {link.kind === "github" ? <Github className="size-4" /> : <ExternalLink className="size-4" />}
+              {link.label}
+            </a>
+          ))}
+        </div>
+      ) : null}
+    </div>
   );
 }

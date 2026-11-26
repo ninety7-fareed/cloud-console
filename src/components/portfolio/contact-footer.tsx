@@ -1,8 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
-import { Github, Linkedin, Mail, MapPin, Send } from "lucide-react";
+import { Github, Linkedin, Mail, MapPin, Phone } from "lucide-react";
 import { SectionTitle } from "./about-skills";
-import { TerminalChrome, Prompt } from "./terminal";
 
 export function Contact() {
   const [name, setName] = useState("");
@@ -30,7 +29,7 @@ export function Contact() {
       });
       const data = await res.json();
       if (data.success) {
-        toast.success("Message sent. I'll reply within 1–2 days.");
+        toast.success("Message sent. I'll reply within 1-2 days.");
         setName(""); setEmail(""); setMessage("");
       } else {
         toast.error(data.message ?? "Something went wrong. Please try again.");
@@ -45,70 +44,53 @@ export function Contact() {
   return (
     <section id="contact" className="px-5 md:px-8 py-20 md:py-28">
       <div className="mx-auto max-w-5xl">
-        <SectionTitle cmd="./send-message --to fareed" sub="// secure channel. all fields encrypted in transit." />
+        <SectionTitle title="Contact" sub="A note is enough. I reply within a day or two." />
 
-        <div className="grid lg:grid-cols-5 gap-6">
-          <div className="lg:col-span-3">
-            <TerminalChrome title="~/contact/send-message">
-              <form onSubmit={onSubmit} className="space-y-4">
-                <Field
-                  label="name"
-                  value={name}
-                  onChange={setName}
-                  placeholder="Ada Lovelace"
-                  autoComplete="name"
-                />
-                <Field
-                  label="email"
-                  value={email}
-                  onChange={setEmail}
-                  placeholder="ada@analyticalengine.io"
-                  type="email"
-                  autoComplete="email"
-                />
-                <div>
-                  <label className="block font-mono text-xs text-muted-foreground mb-1">
-                    <Prompt /> message:
-                  </label>
-                  <textarea
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                    rows={5}
-                    placeholder="Hey Fareed, we'd love to chat about..."
-                    className="w-full rounded-md bg-[oklch(0.11_0.015_250)] border border-[color:var(--color-border)] focus:border-[color:var(--color-neon-green)]/60 focus:ring-2 focus:ring-[color:var(--color-neon-green)]/20 outline-none px-3 py-2 font-mono text-sm text-foreground placeholder:text-muted-foreground/60 resize-none"
-                  />
-                </div>
+        <div className="grid lg:grid-cols-12 gap-12">
+          <form onSubmit={onSubmit} className="lg:col-span-7 space-y-5">
+            <Field
+              label="Name"
+              value={name}
+              onChange={setName}
+              placeholder="Ada Lovelace"
+              autoComplete="name"
+            />
+            <Field
+              label="Email"
+              value={email}
+              onChange={setEmail}
+              placeholder="ada@analyticalengine.io"
+              type="email"
+              autoComplete="email"
+            />
+            <div>
+              <label className="block text-sm text-muted-foreground mb-2">Message</label>
+              <textarea
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                rows={6}
+                placeholder="What would you like to talk about?"
+                className="w-full rounded-2xl bg-muted border-0 outline-none px-4 py-3 text-[16px] text-foreground placeholder:text-muted-foreground/70 resize-none focus:ring-2 focus:ring-foreground/15"
+              />
+            </div>
+            <button
+              type="submit"
+              disabled={sending}
+              className="inline-flex items-center rounded-full bg-foreground px-5 py-2.5 text-sm text-background hover:bg-foreground/85 disabled:opacity-60"
+            >
+              {sending ? "Sending…" : "Send"}
+            </button>
+          </form>
 
-                <div className="flex items-center justify-between pt-1">
-                  <div className="font-mono text-xs text-muted-foreground">
-                    <span className="text-[color:var(--color-neon-green)]">✓</span> tls 1.3 · end-to-end
-                  </div>
-                  <button
-                    type="submit"
-                    disabled={sending}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-md font-mono text-sm bg-[color:var(--color-neon-green)] text-[color:var(--color-primary-foreground)] shadow-glow-green hover:translate-y-[-1px] transition-transform disabled:opacity-60 disabled:translate-y-0"
-                  >
-                    {sending ? "sending…" : (<><Send className="size-4" /> send</>)}
-                  </button>
-                </div>
-              </form>
-            </TerminalChrome>
-          </div>
-
-          <aside className="lg:col-span-2 grid gap-3 font-mono text-sm">
-            <ContactRow icon={Mail} label="email" value="fareedekisola@outlook.com" href="mailto:fareedekisola@outlook.com" />
-            <ContactRow icon={Github} label="github" value="@fareed" href="https://github.com/ninety7-fareed/" />
-            <ContactRow icon={Linkedin} label="linkedin" value="/in/fareed" href="https://linkedin.com/in/fareed97/" />
-            <ContactRow icon={MapPin} label="location" value="Houston, TX" />
-            <div className="rounded-lg border border-[color:var(--color-border)] bg-[oklch(0.16_0.025_250/0.6)] p-4">
-              <div className="text-muted-foreground text-xs">availability</div>
-              <div className="mt-1 flex items-center gap-2">
-                <span className="relative flex size-2">
-                  <span className="absolute inline-flex size-full rounded-full bg-[color:var(--color-neon-green)] opacity-60 animate-ping" />
-                  <span className="relative inline-flex size-2 rounded-full bg-[color:var(--color-neon-green)]" />
-                </span>
-                <span className="text-[color:var(--color-neon-green)]">accepting opportunities</span>
-              </div>
+          <aside className="lg:col-span-5 rounded-[28px] bg-[#111113] p-7 text-white">
+            <p className="text-[12px] uppercase tracking-[0.16em] text-white/50">Find me</p>
+            <p className="mt-3 text-3xl leading-tight">Houston, and anywhere the work is.</p>
+            <div className="mt-8 grid gap-5">
+              <ContactRow icon={Mail} label="Email" value="fareedekisola@outlook.com" href="mailto:fareedekisola@outlook.com" />
+              <ContactRow icon={Phone} label="Phone" value="346-433-1697" href="tel:3464331697" />
+              <ContactRow icon={Github} label="GitHub" value="ninety7-fareed" href="https://github.com/ninety7-fareed/" />
+              <ContactRow icon={Linkedin} label="LinkedIn" value="fareed97" href="https://linkedin.com/in/fareed97/" />
+              <ContactRow icon={MapPin} label="Location" value="Houston, TX" />
             </div>
           </aside>
         </div>
@@ -129,16 +111,14 @@ function Field({
 }) {
   return (
     <div>
-      <label className="block font-mono text-xs text-muted-foreground mb-1">
-        <Prompt /> {label}:
-      </label>
+      <label className="block text-sm text-muted-foreground mb-2">{label}</label>
       <input
         type={type}
         value={value}
         autoComplete={autoComplete}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="w-full rounded-md bg-[oklch(0.11_0.015_250)] border border-[color:var(--color-border)] focus:border-[color:var(--color-neon-green)]/60 focus:ring-2 focus:ring-[color:var(--color-neon-green)]/20 outline-none px-3 py-2 font-mono text-sm text-foreground placeholder:text-muted-foreground/60"
+        className="w-full rounded-2xl bg-muted border-0 outline-none px-4 py-3 text-[16px] text-foreground placeholder:text-muted-foreground/70 focus:ring-2 focus:ring-foreground/15"
       />
     </div>
   );
@@ -153,14 +133,12 @@ function ContactRow({
   href?: string;
 }) {
   const Inner = (
-    <div className="group flex items-center gap-3 rounded-lg border border-[color:var(--color-border)] bg-[oklch(0.16_0.025_250/0.55)] px-4 py-3 hover:border-[color:var(--color-neon-green)]/40 transition-colors">
-      <Icon className="size-4 text-[color:var(--color-neon-cyan)] shrink-0" />
-      <div className="min-w-0">
-        <div className="text-muted-foreground text-xs">{label}</div>
-        <div className="truncate text-foreground/90 group-hover:text-[color:var(--color-neon-green)] transition-colors">
-          {value}
-        </div>
+    <div className="group border-t border-white/15 pt-4">
+      <div className="flex items-center gap-2 text-[12px] uppercase tracking-[0.14em] text-white/50">
+        <Icon className="size-3.5" />
+        {label}
       </div>
+      <div className="mt-1 text-white group-hover:underline underline-offset-4">{value}</div>
     </div>
   );
   return href ? (
@@ -172,23 +150,9 @@ function ContactRow({
 
 export function Footer() {
   return (
-    <footer className="border-t border-[color:var(--color-border)] bg-[oklch(0.1_0.02_250/0.6)]">
-      <div className="mx-auto max-w-7xl px-5 md:px-8 py-8 grid gap-4 md:grid-cols-3 font-mono text-xs">
-        <div className="flex items-center gap-2">
-          <span className="relative flex size-2">
-            <span className="absolute inline-flex size-full rounded-full bg-[color:var(--color-neon-green)] opacity-60 animate-ping" />
-            <span className="relative inline-flex size-2 rounded-full bg-[color:var(--color-neon-green)]" />
-          </span>
-          <span className="text-muted-foreground">system status:</span>
-          <span className="text-[color:var(--color-neon-green)]">online</span>
-        </div>
-        <div className="md:text-center">
-          <span className="text-muted-foreground">location:</span>{" "}
-          <span className="text-[color:var(--color-neon-cyan)]">Houston, TX</span>
-        </div>
-        <div className="md:text-right text-muted-foreground">
-          available for opportunities · © {new Date().getFullYear()} fareed
-        </div>
+    <footer className="border-t border-black/10">
+      <div className="mx-auto max-w-5xl px-5 md:px-8 py-8 text-sm text-muted-foreground">
+        © {new Date().getFullYear()} Mohammed-Fareed Ekisola · Houston
       </div>
     </footer>
   );

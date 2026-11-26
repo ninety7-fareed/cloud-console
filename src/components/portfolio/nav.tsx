@@ -1,27 +1,19 @@
 import { useEffect, useState } from "react";
-import { Menu, X, Terminal as TerminalIcon } from "lucide-react";
+import { Menu, X } from "lucide-react";
 
 const links = [
-  { href: "#home", label: "home" },
-  { href: "#about", label: "about" },
-  { href: "#skills", label: "skills" },
-  { href: "#projects", label: "projects" },
-  { href: "#experience", label: "experience" },
-  { href: "#certifications", label: "certs" },
-  { href: "#contact", label: "contact" },
+  { href: "#home", label: "Home" },
+  { href: "#projects", label: "Projects" },
+  { href: "#about", label: "About" },
+  { href: "#skills", label: "Skills" },
+  { href: "#experience", label: "Experience" },
+  { href: "#certifications", label: "Certs" },
+  { href: "#contact", label: "Contact" },
 ];
 
 export function Nav({ onOpenPalette }: { onOpenPalette: () => void }) {
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("home");
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     const sections = links.map((l) => document.getElementById(l.href.slice(1))).filter(Boolean) as HTMLElement[];
@@ -39,52 +31,44 @@ export function Nav({ onOpenPalette }: { onOpenPalette: () => void }) {
   }, []);
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-40 transition-all ${
-        scrolled
-          ? "backdrop-blur-xl bg-[oklch(0.1_0.02_250/0.7)] border-b border-[color:var(--color-border)]"
-          : "bg-transparent"
-      }`}
-    >
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 md:px-8 h-16">
-        <a href="#home" className="group flex items-center gap-2 font-mono text-sm">
-          <span className="grid place-items-center size-8 rounded-md bg-[oklch(0.85_0.24_145/0.12)] border border-[color:var(--color-border)] text-[color:var(--color-neon-green)]">
-            <TerminalIcon className="size-4" />
-          </span>
-          <span className="text-[color:var(--color-neon-green)]">fareed</span>
-          <span className="text-muted-foreground">@</span>
-          <span className="text-[color:var(--color-neon-cyan)]">cloud</span>
-          <span className="text-muted-foreground">:~</span>
-          <span className="text-foreground/80 hidden sm:inline">$</span>
+    <header className="fixed inset-x-0 top-0 z-40 px-3 pt-3 md:px-5">
+      <nav className="mx-auto flex max-w-5xl items-center justify-between h-12 px-2 md:px-3 rounded-full border border-black/10 bg-white/75 shadow-[0_10px_40px_-18px_rgba(0,0,0,0.35)] backdrop-blur-xl">
+        <a href="#home" className="flex items-center gap-2 pl-1 text-[15px] font-semibold tracking-tight text-foreground">
+          <img
+            src="/fareed.jpg"
+            alt=""
+            className="size-8 rounded-full object-cover object-center bg-white"
+          />
+          Fareed
         </a>
 
-        <ul className="hidden lg:flex items-center gap-1 font-mono text-sm">
+        <ul className="hidden lg:flex items-center gap-1 text-[13px]">
           {links.map((l) => (
             <li key={l.href}>
               <a
                 href={l.href}
-                className={`px-3 py-1.5 rounded-md transition-colors ${
+                className={`px-3 py-1.5 rounded-full transition-colors ${
                   active === l.href.slice(1)
-                    ? "text-[color:var(--color-neon-green)] bg-[oklch(0.85_0.24_145/0.08)]"
+                    ? "bg-foreground text-background"
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
-                ./{l.label}
+                {l.label}
               </a>
             </li>
           ))}
         </ul>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center">
           <button
             onClick={onOpenPalette}
-            className="hidden md:inline-flex items-center gap-2 font-mono text-xs px-3 py-1.5 rounded-md border border-[color:var(--color-border)] text-muted-foreground hover:text-foreground hover:border-[color:var(--color-neon-green)]/40 transition-colors"
-            aria-label="Open command palette"
+            className="hidden md:inline-flex items-center rounded-full px-3 py-1.5 text-[13px] text-muted-foreground hover:text-foreground transition-colors"
+            aria-label="Open search"
           >
-            <span className="opacity-70">⌘</span> K
+            Search
           </button>
           <button
-            className="lg:hidden p-2 -mr-2 text-foreground"
+            className="lg:hidden grid place-items-center size-9 rounded-full text-foreground"
             onClick={() => setOpen((o) => !o)}
             aria-label="Toggle menu"
             aria-expanded={open}
@@ -95,16 +79,16 @@ export function Nav({ onOpenPalette }: { onOpenPalette: () => void }) {
       </nav>
 
       {open && (
-        <div className="lg:hidden border-t border-[color:var(--color-border)] bg-[oklch(0.1_0.02_250/0.95)] backdrop-blur-xl">
-          <ul className="mx-auto max-w-7xl px-5 py-3 grid gap-1 font-mono text-sm">
+        <div className="lg:hidden mx-auto mt-2 max-w-5xl rounded-3xl border border-black/10 bg-white/95 p-2 shadow-xl backdrop-blur-xl">
+          <ul>
             {links.map((l) => (
               <li key={l.href}>
                 <a
                   href={l.href}
                   onClick={() => setOpen(false)}
-                  className="block px-3 py-2 rounded-md text-muted-foreground hover:text-[color:var(--color-neon-green)] hover:bg-[oklch(0.85_0.24_145/0.08)]"
+                  className="block rounded-2xl px-4 py-3 text-[16px] text-foreground hover:bg-muted"
                 >
-                  ./{l.label}
+                  {l.label}
                 </a>
               </li>
             ))}

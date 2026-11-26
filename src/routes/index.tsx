@@ -14,10 +14,10 @@ import { FareedAi } from "@/components/portfolio/fareed-ai";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Mohammed-Fareed Ekisola — Cloud & Systems Engineer" },
-      { name: "description", content: "Terminal-inspired portfolio for a Cloud Engineer, Systems Analyst, and Azure Administrator based in Houston, TX." },
-      { property: "og:title", content: "Mohammed-Fareed Ekisola — Cloud & Systems Engineer" },
-      { property: "og:description", content: "Cloud · Systems · Azure · Terraform · Automation. Explore my workstation." },
+      { title: "Mohammed-Fareed Ekisola | Digital Engineering" },
+      { name: "description", content: "Digital engineering across cloud platforms, AI applications, Python, and automation. Houston, TX." },
+      { property: "og:title", content: "Mohammed-Fareed Ekisola | Digital Engineering" },
+      { property: "og:description", content: "Cloud platforms, AI applications, Python, and automation. Houston, TX." },
     ],
   }),
   component: Portfolio,
@@ -30,16 +30,16 @@ function Portfolio() {
       <MatrixBackground />
       <Nav onOpenPalette={() => setPaletteOpen(true)} />
       <Hero />
+      <Projects />
       <About />
       <Skills />
-      <Projects />
       <Experience />
       <Certifications />
       <Contact />
       <Footer />
       <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} />
       <FareedAi />
-      <Toaster theme="dark" />
+      <Toaster theme="light" />
     </main>
   );
 }

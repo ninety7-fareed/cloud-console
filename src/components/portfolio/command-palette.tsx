@@ -45,9 +45,9 @@ export function CommandPalette({
         <CommandEmpty>No matches.</CommandEmpty>
         <CommandGroup heading="Navigate">
           <Item icon={Home} label="Home" onSelect={() => go("home")} />
+          <Item icon={FolderGit2} label="Projects" onSelect={() => go("projects")} />
           <Item icon={User} label="About" onSelect={() => go("about")} />
           <Item icon={Cpu} label="Skills" onSelect={() => go("skills")} />
-          <Item icon={FolderGit2} label="Projects" onSelect={() => go("projects")} />
           <Item icon={Activity} label="Experience" onSelect={() => go("experience")} />
           <Item icon={ShieldCheck} label="Certifications" onSelect={() => go("certifications")} />
           <Item icon={Mail} label="Contact" onSelect={() => go("contact")} />
@@ -71,7 +71,7 @@ function Item({
   onSelect: () => void;
 }) {
   return (
-    <CommandItem onSelect={onSelect} className="font-mono">
+    <CommandItem onSelect={onSelect}>
       <Icon className="size-4 text-[color:var(--color-neon-cyan)]" />
       <span>{label}</span>
     </CommandItem>

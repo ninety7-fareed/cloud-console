@@ -1,0 +1,64 @@
+MOHAMMED-FAREED EKISOLA
+Hybrid Cloud System Analyst | Azure, AWS, Terraform, AI automation
+Houston, TX | fareedekisola@outlook.com | 346-433-1697 | https://github.com/ninety7-fareed | https://fareed.cloud | https://linkedin.com/in/fareed97
+
+PROFESSIONAL SUMMARY
+Hybrid Cloud System Analyst with 4+ years of enterprise IT experience (AWS SAA-C03, AZ-104). Owns hybrid cloud operations, identity work, and AI-assisted automation across Azure and AWS. Finishing a B.S. in Computer Information Systems at the University of Houston, expected 2027.
+
+SKILLS
+Cloud and IaC: Azure, AWS, Terraform, Azure Virtual Desktop, AWS Lambda, API Gateway, AWS Bedrock, GitHub Actions
+AI and automation: Python, PowerShell, Azure AI Foundry, Microsoft Copilot, Git, GitHub
+Identity and security: Active Directory, Entra ID, Microsoft 365, Intune, SAML SSO, MFA
+Infrastructure: Windows Server, Linux, Docker, VMware vSphere, Hyper-V, Kubernetes, FortiGate, DNS, VPN
+Monitoring: CloudWatch, Kaseya, NinjaOne RMM, LogicMonitor, PRTG, ConnectWise
+
+EXPERIENCE
+Hybrid Cloud System Analyst    Aug 2024 to present
+Meriplex Communications
+- Built ADPilot, an Azure AI Foundry workflow that runs Active Directory tasks from natural language. Web chat and Slack reach a Python agent. Unlocks require human approval, runs are audited, and PowerShell is scoped to a test OU. Account-access restoration is more than 80% faster.
+- Own hybrid Azure, Entra ID, Active Directory, Azure Virtual Desktop, VMware, and Windows Server operations across 300+ endpoints, including incident response for customer environments.
+- Moved FortiGate SSL VPN authentication from local accounts to Entra ID SAML single sign-on, and enforced centralized MFA.
+- Automated administration and provisioning with Python, PowerShell, and Copilot, cutting manual operational overhead by 64%.
+- Coordinate a globally distributed infrastructure team of 13 across incidents, escalations, and handoffs.
+
+IT Analyst (Contract)    Jan 2023 to Aug 2024
+Stevenson & Sons
+- Migrated 200+ users from on-premises Active Directory to Entra ID and Microsoft cloud services, with centralized MFA.
+- Standardized endpoint security with Intune, Defender, BitLocker, SCCM, and Group Policy.
+- Debugged Docker-containerized Python services, REST APIs, and IoT streams on Kubernetes, contributing to a 12% increase in overall equipment effectiveness.
+
+IT Support Associate    May 2022 to Jan 2023
+The Home Depot
+- Resolved Tier 1 and Tier 2 hardware, software, and network issues across 20+ endpoints a week.
+- Managed incident triage and technical dispatch with end users and management.
+
+PROJECTS
+fareed.cloud, portfolio and AI twin
+Azure, AWS, Terraform, GitHub Actions, Amazon Bedrock, Lambda, API Gateway
+- Provisioned the portfolio with Terraform and GitHub Actions.
+- Built a serverless assistant on Amazon Bedrock, Python, Lambda, and API Gateway. S3 holds the knowledge, a prompt filter runs in Lambda, and DynamoDB limits chat to 10 requests per 60 seconds. It handles 100+ requests a day.
+- https://fareed.cloud
+- https://github.com/ninety7-fareed/cloud-console
+
+Parked Find My Car
+Swift, SwiftUI, Core Location, MapKit
+- iOS app that saves a parking spot and navigates back offline, with data kept on the device.
+- https://apps.apple.com/us/app/parked-find-my-car/id6758293180
+
+Campaign Live
+React, TypeScript, Tailwind, Supabase
+- Live event fundraising. Guests scan a QR code and donate, and results show on a large screen.
+- https://joincampaign.live/
+
+CERTIFICATIONS AND LEADERSHIP
+- AWS Certified Solutions Architect Associate (SAA-C03). Issued May 5, 2026. Expires May 5, 2029.
+- Microsoft Certified: Azure Administrator Associate (AZ-104). Earned September 15, 2026. Expires September 16, 2027.
+- Microsoft Certified: Azure Fundamentals (AZ-900). Current.
+- DOE CyberForce, Blue Team (Nov 2025). IT and OT threat detection and incident response.
+- AWS Student Builder Group at UH. Technical team member and speaker, Mar 2026 to present.
+
+EDUCATION
+University of Houston
+Bachelor of Science, Computer Information Systems. Expected 2027. GPA 3.2.
+Houston Community College
+Associate of Science, Computer Information Systems. Completed 2024.

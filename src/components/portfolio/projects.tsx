@@ -1,6 +1,7 @@
 import { useState } from "react";
+import { cn } from "@/lib/utils";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
-import { Github, ExternalLink, Folder, FolderOpen, FileCode2 } from "lucide-react";
+import { Github, ExternalLink, ArrowUpRight } from "lucide-react";
 import { SectionTitle } from "./about-skills";
 
 type Project = {
@@ -12,37 +13,47 @@ type Project = {
   github?: string;
   demo?: string;
   highlights: string[];
+  image?: string;
+  imageAlt?: string;
+  imageCrop?: boolean;
 };
 
 const projects: Project[] = [
   {
+    id: "fareed-cloud",
+    name: "fareed.cloud",
+    tagline: "Cloud portfolio and serverless AI twin",
+    description:
+      "This site, provisioned with Terraform and released through GitHub Actions, plus a serverless assistant on Amazon Bedrock, Python, Lambda, and API Gateway. The assistant handles 100+ requests a day with guardrails, rate limits, and CloudWatch.",
+    tech: ["Azure", "AWS", "Terraform", "GitHub Actions", "Bedrock", "Lambda"],
+    github: "https://github.com/ninety7-fareed/cloud-console",
+    demo: "https://fareed.cloud",
+    image: "/fareed-cloud.jpg",
+    imageAlt:
+      "fareed.cloud architecture. The browser loads the portfolio from Azure Static Web Apps. Chat is a POST to API Gateway, then a Python Lambda that calls Amazon Bedrock, reads the knowledge store in S3, and checks a DynamoDB rate limit of 10 requests per 60 seconds.",
+    highlights: [
+      "Repeatable infrastructure and automated CI/CD releases",
+      "Azure Static Web Apps serves the site. Chat goes through API Gateway to Lambda.",
+      "Bedrock writes the reply from knowledge in S3, with a prompt injection filter",
+      "DynamoDB limits chat to 10 requests per 60 seconds",
+    ],
+  },
+  {
     id: "parked-find-my-car",
     name: "parked-find-my-car",
-    tagline: "iOS — save your parking spot & navigate back",
+    tagline: "iOS: save your parking spot and navigate back",
     description:
       "Parked helps you remember where you parked with one tap. Save your spot instantly, navigate back offline, and optionally attach photo evidence and parking history with Pro.",
     tech: ["Swift", "SwiftUI", "Core Location", "MapKit"],
     demo: "https://apps.apple.com/us/app/parked-find-my-car/id6758293180",
+    image: "/parked.png",
+    imageAlt: "Parked",
+    imageCrop: true,
     highlights: [
       "One-tap parking spot save & return navigation",
-      "Fully offline — all data stored locally on device",
+      "Fully offline. All data stored locally on device",
       "Photo evidence & parking history (Pro)",
       "Privacy-first: no data collection",
-    ],
-  },
-  {
-    id: "cloud-console",
-    name: "cloud-console",
-    tagline: "IaC — this portfolio on Azure Blob static hosting",
-    description:
-      "The site you're browsing: a TanStack Start portfolio built with Bun, deployed to Azure Storage static website hosting. Terraform provisions the resource group, storage account, and static site config; GitHub Actions builds the SPA shell and uploads to the $web container on every push to main.",
-    tech: ["Terraform", "Azure Storage", "GitHub Actions", "TanStack Start", "Bun"],
-    github: "https://github.com/ninety7-fareed/cloud-console",
-    demo: "https://fareedportfolio1234597.z13.web.core.windows.net/",
-    highlights: [
-      "Terraform: rg-portfolio, storage account, azurerm_storage_account_static_website",
-      "CI/CD: Bun build → prerendered .output/public → az storage blob upload-batch",
-      "Azure AD service principal with Storage Blob Data Contributor for deploy auth",
     ],
   },
   {
@@ -74,6 +85,8 @@ const projects: Project[] = [
     tech: ["React", "TypeScript", "Tailwind", "Supabase"],
     github: "https://github.com/",
     demo: "https://joincampaign.live/",
+    image: "/campaign.jpg",
+    imageAlt: "campaign.live homepage. Campaigns Made Easy, with scan, tap, display, and receive steps.",
     highlights: ["Live Event Fundraising", "Real-Time Display", "QR Code Donations", "Apple Pay / Google Pay / Stripe"],
   },
   {
@@ -89,128 +102,104 @@ const projects: Project[] = [
   },
 ];
 
+function titleCase(slug: string) {
+  return slug
+    .split("-")
+    .map((word) => (word.toLowerCase() === "ai" ? "AI" : word.charAt(0).toUpperCase() + word.slice(1)))
+    .join(" ");
+}
+
 export function Projects() {
   const [open, setOpen] = useState<Project | null>(null);
 
   return (
     <section id="projects" className="px-5 md:px-8 py-20 md:py-28">
       <div className="mx-auto max-w-6xl">
-        <SectionTitle cmd="tree ~/projects -L 1" sub="// click a directory to inspect" />
+        <SectionTitle title="Projects" sub="Selected work. Open any piece for the details." />
 
-        <div className="rounded-xl border border-[color:var(--color-border)] bg-[oklch(0.13_0.02_250/0.7)] p-5 md:p-7 font-mono">
-          <div className="flex items-center gap-2 text-[color:var(--color-neon-cyan)] mb-3">
-            <FolderOpen className="size-4" /> /projects
-          </div>
-          <ul className="space-y-1.5">
-            {projects.map((p, i) => {
-              const last = i === projects.length - 1;
-              return (
-                <li key={p.id}>
-                  <button
-                    onClick={() => setOpen(p)}
-                    className="group w-full text-left flex items-start gap-3 rounded-md px-2 py-2 hover:bg-[oklch(0.85_0.24_145/0.06)] transition-colors"
-                  >
-                    <span className="text-muted-foreground select-none mt-0.5">
-                      {last ? "└──" : "├──"}
-                    </span>
-                    <Folder className="size-4 mt-0.5 text-[color:var(--color-neon-green)] group-hover:scale-110 transition-transform shrink-0" />
-                    <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                        <span className="text-foreground group-hover:text-[color:var(--color-neon-green)] transition-colors truncate">
-                          {p.name}/
-                        </span>
-                        <span className="text-xs text-muted-foreground">— {p.tagline}</span>
-                      </div>
-                      <div className="mt-1.5 flex flex-wrap gap-1.5">
-                        {p.tech.slice(0, 4).map((t) => (
-                          <span
-                            key={t}
-                            className="text-[10px] px-1.5 py-0.5 rounded border border-[color:var(--color-border)] text-muted-foreground"
-                          >
-                            {t}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                    <ExternalLink className="size-3.5 mt-1 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
+        <div className="grid md:grid-cols-2 gap-3">
+          {projects.map((p, i) => (
+            <button
+              key={p.id}
+              onClick={() => setOpen(p)}
+              className="group flex h-full flex-col rounded-[28px] border border-black/10 bg-white/75 p-7 text-left transition-transform duration-300 hover:-translate-y-0.5"
+            >
+              <div className="flex items-center justify-between text-sm text-muted-foreground">
+                <span>{String(i + 1).padStart(2, "0")}</span>
+                <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </div>
+              {p.image ? (
+                <img
+                  src={p.image}
+                  alt={p.imageAlt ?? ""}
+                  className={cn(
+                    "mt-6 w-full rounded-2xl",
+                    p.imageCrop ? "h-36 object-cover object-center" : "h-auto",
+                  )}
+                />
+              ) : null}
+              <h3 className={p.image ? "mt-6 text-3xl text-foreground" : "mt-10 text-3xl text-foreground"}>{titleCase(p.name)}</h3>
+              <p className="mt-3 text-[16px] text-muted-foreground">{p.tagline}</p>
+              <p className="mt-6 text-sm text-muted-foreground">{p.tech.slice(0, 4).join(" · ")}</p>
+            </button>
+          ))}
         </div>
       </div>
 
       <Dialog open={!!open} onOpenChange={(v) => !v && setOpen(null)}>
-        <DialogContent className="max-w-2xl glass-terminal border-[color:var(--color-neon-green)]/30 p-0 overflow-hidden">
+        <DialogContent className="max-h-[85vh] max-w-xl overflow-hidden rounded-3xl border-0 bg-white p-0 shadow-2xl sm:rounded-3xl [clip-path:inset(0_round_1.5rem)]">
           {open && (
-            <>
-              <div className="flex items-center gap-2 border-b border-[color:var(--color-border)] px-4 py-2.5 bg-[oklch(0.1_0.02_250/0.7)]">
-                <span className="size-3 rounded-full bg-[oklch(0.65_0.22_25)]" />
-                <span className="size-3 rounded-full bg-[oklch(0.82_0.17_85)]" />
-                <span className="size-3 rounded-full bg-[oklch(0.78_0.2_145)]" />
-                <div className="mx-auto font-mono text-xs text-muted-foreground truncate">
-                  ~/projects/{open.name}
-                </div>
-              </div>
-
-              <div className="p-6 md:p-7 space-y-5">
-                <DialogHeader className="space-y-2 text-left">
-                  <DialogTitle className="font-mono text-lg flex items-center gap-2">
-                    <FileCode2 className="size-5 text-[color:var(--color-neon-green)]" />
-                    {open.name}
-                  </DialogTitle>
-                  <DialogDescription className="text-[color:var(--color-neon-cyan)] font-mono text-sm">
-                    {open.tagline}
-                  </DialogDescription>
-                </DialogHeader>
-
-                <p className="text-sm text-foreground/90 leading-relaxed">{open.description}</p>
-
-                <div className="rounded-md border border-[color:var(--color-border)] bg-[oklch(0.11_0.015_250)] p-4 font-mono text-xs space-y-1">
-                  {open.highlights.map((h, i) => (
-                    <div key={i}>
-                      <span className="text-[color:var(--color-neon-green)]">›</span>{" "}
-                      <span className="text-muted-foreground">{h}</span>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="flex flex-wrap gap-1.5">
-                  {open.tech.map((t) => (
-                    <span
-                      key={t}
-                      className="text-xs px-2 py-1 rounded border border-[color:var(--color-neon-cyan)]/30 text-[color:var(--color-neon-cyan)] font-mono"
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="flex flex-wrap gap-2 pt-1">
-                  {open.github && (
-                    <a
-                      href={open.github}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-2 px-3 py-2 rounded-md border border-[color:var(--color-border)] font-mono text-xs hover:bg-white/5"
-                    >
-                      <Github className="size-4" /> source
-                    </a>
+            <div className="max-h-[85vh] space-y-5 overflow-y-auto p-8">
+              {open.image ? (
+                <img
+                  src={open.image}
+                  alt={open.imageAlt ?? ""}
+                  className={cn(
+                    "w-full rounded-2xl",
+                    open.imageCrop ? "h-40 object-cover object-center" : "h-auto",
                   )}
-                  {open.demo && (
-                    <a
-                      href={open.demo}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-2 px-3 py-2 rounded-md bg-[color:var(--color-neon-green)] text-[color:var(--color-primary-foreground)] font-mono text-xs shadow-glow-green"
-                    >
-                      <ExternalLink className="size-4" /> live demo
-                    </a>
-                  )}
-                </div>
+                />
+              ) : null}
+              <DialogHeader className="space-y-2 text-left">
+                <DialogTitle className="text-3xl font-medium">{open.name}</DialogTitle>
+                <DialogDescription className="text-base text-muted-foreground">
+                  {open.tagline}
+                </DialogDescription>
+              </DialogHeader>
+
+              <p className="text-[17px] leading-relaxed text-foreground/90">{open.description}</p>
+
+              <ul className="space-y-2 text-[15px] text-muted-foreground">
+                {open.highlights.map((h) => (
+                  <li key={h}>{h}</li>
+                ))}
+              </ul>
+
+              <p className="text-sm text-muted-foreground">{open.tech.join(" · ")}</p>
+
+              <div className="flex flex-wrap gap-2 pt-1">
+                {open.demo && (
+                  <a
+                    href={open.demo}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full bg-foreground px-4 py-2 text-sm text-background"
+                  >
+                    <ExternalLink className="size-4" /> View
+                  </a>
+                )}
+                {open.github && (
+                  <a
+                    href={open.github}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full bg-muted px-4 py-2 text-sm text-foreground"
+                  >
+                    <Github className="size-4" /> Source
+                  </a>
+                )}
               </div>
-            </>
+            </div>
           )}
         </DialogContent>
       </Dialog>
