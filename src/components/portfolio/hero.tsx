@@ -47,6 +47,9 @@ const updates: Update[] = [
     image: "/adpilot.jpg",
     imageAlt:
       "ADPilot. Agentic AI for Active Directory. Web chat and Slack reach a Python agent, which uses Entra ID and Azure AI Foundry, requires human approval before unlocks, and runs PowerShell against Active Directory.",
+    links: [
+      { href: "https://github.com/ninety7-fareed/agenticai-ad-ops", label: "GitHub", kind: "github" },
+    ],
   },
   {
     date: "2026",

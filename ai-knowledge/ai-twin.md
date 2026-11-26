@@ -27,7 +27,7 @@ Knowledge files:
 
 Facts to keep straight:
 - Job title is Hybrid Cloud System Analyst at Meriplex. The public title for the Active Directory workflow is "Agentic AI for AD operations." The system name is ADPilot.
-- ADPilot and the FortiGate migration have no public repository or project site.
+- ADPilot source: https://github.com/ninety7-fareed/agenticai-ad-ops. The FortiGate migration has no public repository or project site.
 - The FortiGate writeup is an SSL VPN move to Entra ID SAML single sign-on with centralized MFA. The diagram on the site is a home lab network.
 - AWS SAA-C03 was issued May 5, 2026 and expires May 5, 2029.
 - AZ-104 was earned September 15, 2026 and expires September 16, 2027.

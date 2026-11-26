@@ -17,7 +17,7 @@ Technologies:
 - Active Directory
 Status: In use at work, 2024 to present
 Links:
-- No public GitHub repository
+- GitHub: https://github.com/ninety7-fareed/agenticai-ad-ops
 - No public project website
 - Diagram on https://fareed.cloud
 

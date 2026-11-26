@@ -20,7 +20,7 @@ Technologies:
 - Intune, Kaseya, PRTG, ConnectWise
 
 Public links:
-- ADPilot and the FortiGate migration have no public repository or project website.
+- ADPilot source: https://github.com/ninety7-fareed/agenticai-ad-ops. The FortiGate migration has no public repository or project website.
 - Employer name stays on this job entry. The public project title is "Agentic AI for AD operations." The system name is ADPilot.
 
 ## DOE CyberForce Competition
